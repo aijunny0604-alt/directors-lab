@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기획 스튜디오</title>
+<style>
+:root{--ink:#1f2430;--bg:#fffaf3;--line:#eadfce;--pink:#ff5c8a;--org:#ff8a3c;--yel:#ffc93c;--teal:#19b5a5;--pur:#6c5ce7;--gray:#7a7f8c}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:19px;margin:0;margin-right:auto}
+header h1 small{font-size:12px;font-weight:400;color:#c9c2b6;margin-left:8px}
+header select,header button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:0}
+header button{background:#3a4152;color:#fff;cursor:pointer}
+nav{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap;border-bottom:2px solid var(--line);background:#fff}
+nav button{font:inherit;font-weight:700;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;color:var(--gray)}
+nav button.on{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--pink)}
+nav button .n{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--gray);color:#fff;font-size:12px;text-align:center;margin-right:6px}
+nav button.on .n{background:var(--pink)}
+main{max-width:1080px;margin:0 auto;padding:18px 14px 80px}
+section{display:none}section.on{display:block}
+h2{font-size:21px;margin:4px 0 4px}
+h3{font-size:16px;margin:0 0 6px}
+.lead{color:#4a4f5c;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.dark h3{color:var(--yel)}
+label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 3px}
+label small{font-weight:400;color:var(--gray);margin-left:6px}
+input[type=text],textarea,select.f{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fffdf9}
+textarea{min-height:58px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--yel);border-color:var(--yel)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--ink);color:#fff;margin:4px 6px 4px 0}
+.btn.pink{background:var(--pink)}.btn.teal{background:var(--teal)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{font-size:12.5px;padding:6px 10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 9px;color:#fff;background:var(--gray);margin-right:5px}
+.tag.웃음{background:var(--org)}.tag.진심{background:var(--pink)}.tag.실력{background:var(--pur)}.tag.소통{background:var(--teal)}.tag.실험{background:var(--gray)}.tag.대형{background:var(--ink)}
+.tip{background:#fff3c9;border-left:5px solid var(--yel);border-radius:8px;padding:9px 12px;font-size:13.5px;margin:8px 0}
+.warn{background:#ffe8ee;border-left:5px solid var(--pink);border-radius:8px;padding:7px 12px;font-size:13.5px;margin:6px 0}
+.ok{background:#eaf8f6;border-left:5px solid var(--teal);border-radius:8px;padding:7px 12px;font-size:13.5px;margin:6px 0}
+.small{font-size:12.5px;color:var(--gray)}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.opt label{font-weight:400;margin:0;border:1.5px solid var(--line);border-radius:20px;padding:4px 11px;cursor:pointer;background:#fffdf9;font-size:13px}
+.opt input{display:none}
+.opt input:checked+span{font-weight:700}
+.opt label:has(input:checked){background:var(--yel);border-color:var(--yel)}
+.meter{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--teal)}
+.idea h3{margin-bottom:2px}
+.idea dl{margin:8px 0 6px;display:grid;grid-template-columns:86px 1fr;gap:3px 8px;font-size:13.5px}
+.idea dt{font-weight:700;color:var(--gray)}.idea dd{margin:0}
+.slot{border-left:6px solid var(--gray);padding-left:12px;margin:12px 0}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.chk input{width:18px;height:18px;margin-top:3px;flex:none}
+.chk.done span{color:var(--gray);text-decoration:line-through}
+.chk small{display:block;color:var(--gray);font-size:12px;text-decoration:none}
+pre.out{white-space:pre-wrap;background:#fffdf9;border:1.5px solid var(--line);border-radius:10px;padding:14px;font-family:inherit;font-size:14px;line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}
+.empty{color:var(--gray);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+#boot,#envNote .warn{margin:12px 14px}
+#modal{position:fixed;inset:0;background:rgba(31,36,48,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal .box{background:#fff;border-radius:14px;padding:16px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column}
+#modal textarea{flex:1;min-height:320px;margin:8px 0}
+@media print{header,nav,.noprint,#toast{display:none!important}section{display:none!important}section#t3.on{display:block!important}#planForm{display:none}body{background:#fff}pre.out{border:0;padding:0;font-size:12pt}}
+</style>
+</head>
+<body>
+<header>
+  <h1>기획 스튜디오 <small>캐릭터 분석, 아이디어, 기획안, 체크리스트</small></h1>
+  <select id="charSel" title="캐릭터 선택"></select>
+  <button id="newChar">새 캐릭터</button>
+  <button id="delChar">삭제</button>
+  <button id="exportBtn">백업 저장</button>
+  <button id="importBtn">백업 불러오기</button>
+  <input type="file" id="importFile" accept=".json" style="display:none">
+</header>
+<div id="boot" class="warn"><b>프로그램이 아직 실행되지 않았습니다.</b> 이 문구가 계속 보이면 지금 보는 창이 실행을 막고 있는 것입니다. 파일 탐색기에서 이 파일을 더블클릭하거나, 브라우저 새 탭의 주소창에 파일 경로를 붙여 넣어 열어 주세요.</div>
+<div id="envNote"></div>
+<nav id="nav">
+  <button data-t="t1" class="on"><span class="n">1</span>캐릭터 분석</button>
+  <button data-t="t2"><span class="n">2</span>콘텐츠 아이디어</button>
+  <button data-t="t3"><span class="n">3</span>기획안</button>
+  <button data-t="t4"><span class="n">4</span>체크리스트</button>
+  <button data-t="t5"><span class="n">?</span>원칙 요약</button>
+</nav>
+<main>
+<section id="t1" class="on"></section>
+<section id="t2"></section>
+<section id="t3"></section>
+<section id="t4"></section>
+<section id="t5"></section>
+</main>
+<div id="toast"></div>
+<div id="modal"><div class="box"><h3 id="modalTitle"></h3><p class="small" id="modalHelp">아래 글을 길게 눌러 전체 선택한 뒤 복사해서 쓰세요. (Ctrl+A, Ctrl+C)</p><textarea id="modalText" readonly></textarea><div><button class="btn" id="modalCopy">복사</button><button class="btn ghost" id="modalClose">닫기</button></div></div></div>
+<script>
+// ---------- 기본 도구 ----------
+var LS_KEY = 'pd_studio_v1';
+var state = null;
+function uid(){ return 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function $(q, el){ return (el || document).querySelector(q); }
+function $all(q, el){ return Array.prototype.slice.call((el || document).querySelectorAll(q)); }
+function toast(m){ var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 1800); }
+function loadState(){ try { var s = localStorage.getItem(LS_KEY); if (s) return JSON.parse(s); } catch (e) {} return null; }
+function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+function storageOK(){ try { var k = '__pd_test'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; } catch (e) { return false; } }
+var LIMITED = false;
+function showText(title, text){ $('#modalTitle').textContent = title; var ta = $('#modalText'); ta.value = text; $('#modal').style.display = 'flex'; try { ta.focus(); ta.select(); } catch (e) {} }
+function twoStep(btn, fn){ if (btn.dataset.armed) { clearTimeout(btn._t); delete btn.dataset.armed; if (btn.dataset.old) btn.textContent = btn.dataset.old; fn(); return; } btn.dataset.old = btn.textContent; btn.dataset.armed = '1'; btn.textContent = '한 번 더 누르면 실행'; btn._t = setTimeout(function(){ delete btn.dataset.armed; btn.textContent = btn.dataset.old; }, 3500); }
+window.onerror = function(msg, src, line){ try { $('#envNote').innerHTML += '<div class="warn"><b>오류가 났습니다.</b> 이 문구를 그대로 알려 주세요: ' + esc(msg) + ' (줄 ' + line + ')</div>'; } catch (e) {} };
+function hasJong(w){ w = String(w).trim(); if (!w) return false; var c = w.charCodeAt(w.length - 1); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0; if (/[0-9]/.test(w.slice(-1))) return /[013678]/.test(w.slice(-1)); return false; }
+function jongCode(w){ w = String(w).trim(); var c = w.charCodeAt(w.length - 1); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28; return 0; }
+function eul(w){ return w + (hasJong(w) ? '을' : '를'); }
+function iga(w){ return w + (hasJong(w) ? '이' : '가'); }
+function eun(w){ return w + (hasJong(w) ? '은' : '는'); }
+function wa(w){ return w + (hasJong(w) ? '과' : '와'); }
+function ro(w){ var j = jongCode(w); return w + ((j !== 0 && j !== 8) ? '으로' : '로'); }
+function list(s){ return String(s || '').split(/[,\n、]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+function pick(arr, i){ return arr && arr.length ? arr[(i || 0) % arr.length] : ''; }
+
+// ---------- 데이터 정의 ----------
+var FIELDS = [
+ {k:'name', label:'이름 또는 부를 이름', ph:'예: 지수', one:true},
+ {k:'look', label:'겉모습, 첫인상', help:'처음 본 사람 눈에 어떻게 보이나', ph:'예: 단정한 모범생 같은 인상', one:true},
+ {k:'home', label:'고향, 자란 곳', ph:'예: 바닷가 소도시', one:true},
+ {k:'tone', label:'말투, 말버릇', ph:'예: 사투리, 말끝을 흐림', one:true},
+ {k:'hide', label:'숨기거나 고치려고 하는 것', help:'가장 강한 소재가 여기서 나옵니다', ph:'예: 사투리, 큰 웃음소리'},
+ {k:'weak', label:'못하는 것, 약점', ph:'예: 낯가림, 자전거 타기'},
+ {k:'like', label:'좋아하는 것, 취향', ph:'예: 국밥, 옛날 노래, 좋아하는 배우'},
+ {k:'skill', label:'진짜 잘하는 것', ph:'예: 노래, 서예, 암산'},
+ {k:'place', label:'의미 있는 장소', ph:'예: 모교, 고향 바닷가, 옛 학원'},
+ {k:'people', label:'증언해 줄 주변 사람', help:'가족, 은사, 친구', ph:'예: 엄마, 고등학교 은사, 단짝 친구'},
+ {k:'dream', label:'꿈, 목표', ph:'예: 큰 무대에 서기', one:true},
+ {k:'partner', label:'같이 찍을 수 있는 사람 (짝)', ph:'예: 외국인 친구, 동갑 동료', one:true}
+];
+var QUIZ = [
+ {k:'q1', q:'평소 말수는', o:['많다','보통','적다']},
+ {k:'q2', q:'사람들 사이에서 웃음이 날 때', o:['내가 웃긴다','남 얘기를 받아친다','가만있어도 주변이 웃는다']},
+ {k:'q3', q:'낯선 사람 앞에서', o:['먼저 말을 건다','물어보면 답한다','얼어붙는다']},
+ {k:'q4', q:'정해 준 규칙을', o:['잘 지킨다','자주 깬다']},
+ {k:'q5', q:'카메라 앞에서 혼자 진행하기', o:['할 수 있다','질문받으면 잘한다','어렵다']}
+];
+var ROLES = {
+ host:{name:'받아주는 주인장형', desc:'직접 웃기기보다 튀는 사람 옆에서 질문하고 받아칠 때 살아납니다. 현실적인 얘기(돈, 조회수, 걱정)를 솔직하게 하는 역할도 맡길 수 있습니다.', pair:'튀는 캐릭터 한 명을 옆에 붙이세요. 주인공 혼자 나오는 영상은 피합니다.', tip:'웃음은 짝이 만들고, 응원할 이유는 주인공이 줍니다. 주인공의 불안과 간절함을 숨기지 마세요.'},
+ spark:{name:'튀는 캐릭터형', desc:'규칙을 깨고 분위기를 흔드는 쪽입니다. 단순한 행동 규칙 3~4개를 주면 캐릭터가 선명해집니다.', pair:'받아 줄 사람이 꼭 필요합니다. 진행자나 화면 밖 PD가 건조하게 질문하고 말려 주세요.', tip:'과한 캐릭터일수록 영상 끝에서 캐릭터를 벗기고 본래 모습을 보여 주세요. 다음 편에는 정반대 면이나 실력을 보여 줍니다.'},
+ quiet:{name:'과묵한 반전형', desc:'말로 웃기기 어렵지만 장면으로 보여 주면 강합니다. 말이 없다는 약점 자체가 미션이 됩니다.', pair:'진행을 맡아 줄 사람을 붙이고, 그 사람을 일부러 아랫사람 역할로 내려 주인공을 "대접받는 자리"에 앉히세요.', tip:'질문에 답하게 하지 말고, 답이 저절로 보이는 장소에 세우세요. 특기가 있다면 설명 없이 정공법으로 보여 줍니다.'}
+};
+var SLOTS = [
+ {k:'hook', name:'1. 훅 (0:00~0:30)', color:'#ff5c8a', help:'인사 없이 시작. 가장 센 한마디나 전편의 장면부터.'},
+ {k:'rule', name:'2. 설정과 규칙 (~2분)', color:'#ff8a3c', help:'설정 한 줄, 그리고 규칙이나 시간제한.'},
+ {k:'field', name:'3. 현장 전개', color:'#ffc93c', help:'대비, 예측 후 검증, 일반인 반응. 장면 3~4개.'},
+ {k:'ppl', name:'4. PPL (광고가 있을 때만, 중반 이후)', color:'#6c5ce7', help:'제품이 이야기의 한 단계로 등장하도록.'},
+ {k:'laugh', name:'5. 마무리 웃음', color:'#19b5a5', help:'앞에서 나온 웃긴 장면을 다시 쓰기.'},
+ {k:'heart', name:'6. 진심 1분', color:'#1f2430', help:'주인공이 직접 한 문장을 말하게 할 질문.'},
+ {k:'seed', name:'7. 다음 편 떡밥', color:'#9aa0ad', help:'다음 장소, 새 약속, 지나가던 한마디.'}
+];
+var CHECKS = [
+ {g:'기획', items:[
+  ['이 영상으로 시청자가 무엇을 느낄지 한 줄로 말할 수 있다','기획의도'],
+  ['주인공의 실제 속성(고향, 말투, 약점, 취향)에서 소재를 뽑았다','지어낸 설정보다 원래 있던 것'],
+  ['겉모습과 충돌하는 대비가 한 컷으로 보인다',''],
+  ['주인공 혼자가 아니라 짝이나 받아 줄 사람이 있다',''],
+  ['설정 한 줄과 규칙(또는 시간제한)이 있다','대본 대신 규칙'],
+  ['지난 영상의 한마디, 댓글, 약속 중 하나를 이어받았다','첫 영상이면 건너뛰기'],
+  ['제목에 이름 대신 "상황"을 적었다','보고체, 짧은 평서형, 대사 한 줄'],
+  ['문제가 생기면 그 상황을 설정으로 바꿀 대안을 생각해 뒀다','제약을 컨셉으로']
+ ]},
+ {g:'촬영 전', items:[
+  ['첫 30초에 인사 대신 넣을 장면을 정했다',''],
+  ['주인공에게 물어볼 예측 질문을 준비했다','예: 몇 명이 알아볼까'],
+  ['주인공을 증언해 줄 사람(가족, 은사, 친구, 현장 일반인)을 섭외했거나 만날 계획이 있다',''],
+  ['마지막에 던질 진심 질문 하나를 정했다',''],
+  ['장소 촬영 허락과 일반인 출연 동의 방법을 준비했다',''],
+  ['주인공이 불편해할 수 있는 지점을 미리 확인했다','몰아가기 수위 점검']
+ ]},
+ {g:'촬영 중', items:[
+  ['PD는 웃기려 하지 않고 질문했다',''],
+  ['실수, 어색한 침묵, 설정이 깨지는 순간을 끊지 않고 찍었다',''],
+  ['우연히 나온 소재(지나가는 말, 노래, 사람)를 메모했다','엔딩이나 다음 편 재료'],
+  ['일반인의 꾸밈없는 반응을 담았다',''],
+  ['웃긴 장면이 나오면 같은 날 두세 번 다시 써먹었다','러닝 개그'],
+  ['조용한 곳에서 진심 질문을 던졌다','']
+ ]},
+ {g:'편집', items:[
+  ['인트로 설명을 버리고 본론부터 시작한다',''],
+  ['주인공 칭찬은 내레이션이 아니라 다른 사람의 말이나 장면으로 넣었다',''],
+  ['웃음 구간 뒤에 진심 구간을 짧게(1분 안팎) 넣었다','길게 끌지 않기'],
+  ['진심 구간 뒤를 농담이나 다음 편 예고로 닫았다',''],
+  ['실패나 미숙한 장면을 지나치게 지우지 않았다',''],
+  ['출연자를 놀리는 장면이 과하지 않은지 다른 사람에게 보여 줬다',''],
+  ['다음 편 씨앗 메모장에 최소 한 줄을 적었다',''],
+  ['반응 좋을 만한 구호나 장면 하나를 정했다','다음 편 제목 후보']
+ ]},
+ {g:'업로드', items:[
+  ['제목이 25자 안팎이고 내용을 다 말해 주지 않는다',''],
+  ['고정 댓글에 다음 편 일정이나 한 줄 인사를 올렸다',''],
+  ['설명란에 챕터(시간표)를 달았다','Q&A나 긴 영상일 때'],
+  ['댓글에서 나온 별명과 지적을 메모했다','다음 편 재료'],
+  ['약속(공약)이 있다면 설명란이나 댓글에 다시 적었다',''],
+  ['한 주 뒤 성적을 보고 "남길 포맷, 버릴 포맷"을 적었다','']
+ ]},
+ {g:'광고가 있을 때', ppl:true, items:[
+  ['유료 광고임을 영상과 설명란에 표시했다','필수'],
+  ['출연자가 먼저 광고라고 말한다',''],
+  ['제품이 이 편의 이야기에 필요한 이유가 있다','제품을 전제에 맞추기'],
+  ['광고 문구를 읽지 않고 캐릭터 말투로 바꿨다',''],
+  ['제품 등장이 영상 중반 이후다',''],
+  ['감동 장면 한가운데에 제품을 넣지 않았다',''],
+  ['광고와 무관한 진짜 호의 장면이 하나 있다','']
+ ]}
+];
+
+// ---------- 상태 ----------
+function blankChar(){ var f = {}; FIELDS.forEach(function(x){ f[x.k] = ''; }); return {id:uid(), f:f, quiz:{}, core:'', charName:'', slogan:'', rules:''}; }
+function blankPlan(charId){ var p = {id:uid(), charId:charId, title:'', intent:'', cast:'', place:'', len:'20~25분', pplOn:false, pplItem:'', pplNeed:'', note:'', checks:{}, made:new Date().toISOString().slice(0,10)}; SLOTS.forEach(function(s){ p[s.k] = ''; }); return p; }
+function init(){
+  state = loadState();
+  if (!state || !state.chars || !state.chars.length) { var c = blankChar(); state = {chars:[c], cur:c.id, plans:[], curPlan:null, shuffle:0}; }
+  if (!state.plans) state.plans = [];
+  if (!cur()) state.cur = state.chars[0].id;
+}
+function cur(){ return state.chars.filter(function(c){ return c.id === state.cur; })[0]; }
+function curPlan(){ return state.plans.filter(function(p){ return p.id === state.curPlan; })[0]; }
+function C(){ var c = cur(), f = c.f; var o = {name:f.name.trim() || '주인공', look:f.look.trim(), home:f.home.trim(), tone:f.tone.trim(), dream:f.dream.trim(), partner:f.partner.trim(), charName:(c.charName || '').trim(), slogan:(c.slogan || '').trim()}; ['hide','weak','like','skill','place','people'].forEach(function(k){ o[k] = list(f[k]); }); return o; }
+
+// ---------- 1. 캐릭터 분석 ----------
+function roleOf(c){
+  var q = c.quiz || {}, s = {host:0, spark:0, quiet:0};
+  if (q.q1 === 0) { s.spark++; s.host++; } if (q.q1 === 1) s.host++; if (q.q1 === 2) s.quiet += 2;
+  if (q.q2 === 0) s.spark += 2; if (q.q2 === 1) s.host += 2; if (q.q2 === 2) s.quiet += 2;
+  if (q.q3 === 0) { s.spark++; s.host++; } if (q.q3 === 2) s.quiet += 2;
+  if (q.q4 === 0) s.host++; if (q.q4 === 1) s.spark += 2;
+  if (q.q5 === 0) s.host++; if (q.q5 === 1) s.host++; if (q.q5 === 2) s.quiet++;
+  var answered = Object.keys(q).length;
+  if (answered < 3) return null;
+  var best = 'host'; ['spark','quiet'].forEach(function(k){ if (s[k] > s[best]) best = k; });
+  return best;
+}
+function renderT1(){
+  var c = cur(), h = '';
+  h += '<h2>1. 캐릭터 분석기</h2><p class="lead">촬영할 사람에 대해 아는 만큼 적어 주세요. 캐릭터는 지어내는 게 아니라, 원래 있던 것을 찾아서 키우는 것입니다. 여러 개는 쉼표로 구분합니다.</p>';
+  h += '<div class="grid"><div class="card"><h3>사람 정보</h3>';
+  FIELDS.forEach(function(x){
+    h += '<label>' + x.label + (x.help ? '<small>' + x.help + '</small>' : '') + '</label>';
+    h += x.one ? '<input type="text" data-f="' + x.k + '" placeholder="' + esc(x.ph) + '" value="' + esc(c.f[x.k]) + '">' : '<textarea data-f="' + x.k + '" placeholder="' + esc(x.ph) + '">' + esc(c.f[x.k]) + '</textarea>';
+  });
+  h += '</div><div><div class="card"><h3>성향 질문 5개</h3><p class="small">세 개 이상 답하면 역할 유형이 나옵니다.</p>';
+  QUIZ.forEach(function(q){
+    h += '<label>' + q.q + '</label><div class="opt">';
+    q.o.forEach(function(o, i){ h += '<label><input type="radio" name="' + q.k + '" data-q="' + q.k + '" value="' + i + '"' + (c.quiz[q.k] === i ? ' checked' : '') + '><span>' + o + '</span></label>'; });
+    h += '</div>';
+  });
+  h += '</div><div id="analysis"></div></div></div>';
+  $('#t1').innerHTML = h;
+  renderAnalysis();
+}
+function renderAnalysis(){
+  var c = cur(), d = C(), h = '';
+  // 준비도
+  var need = [['hide','숨기던 것이 비어 있습니다. 가장 강한 소재가 여기서 나옵니다.'],['people','증언해 줄 사람이 없습니다. 주인공의 매력은 남이 말해 줘야 믿습니다.'],['partner','같이 찍을 짝이 없습니다. 혼자 나오는 영상은 캐릭터가 잘 보이지 않습니다.'],['place','의미 있는 장소가 없습니다. 고향이나 모교 같은 "원산지" 편을 만들 수 없습니다.'],['skill','잘하는 것이 비어 있습니다. 웃긴 뒤에 붙일 "실력 증명" 편이 없습니다.'],['look','겉모습이 비어 있습니다. 대비를 만들 기준이 없습니다.']];
+  var filled = FIELDS.filter(function(x){ return c.f[x.k].trim(); }).length, pct = Math.round(filled / FIELDS.length * 100);
+  h += '<div class="card"><h3>준비도 ' + pct + '%</h3><div class="meter"><i style="width:' + pct + '%"></i></div>';
+  var warns = need.filter(function(n){ return !c.f[n[0]].trim(); });
+  if (!warns.length) h += '<div class="ok">필요한 재료가 모두 있습니다.</div>';
+  warns.forEach(function(n){ h += '<div class="warn">' + n[1] + '</div>'; });
+  h += '</div>';
+  // 역할
+  var r = roleOf(c);
+  h += '<div class="card"><h3>역할 유형</h3>';
+  if (!r) h += '<p class="small">성향 질문에 세 개 이상 답해 주세요.</p>';
+  else { var R = ROLES[r]; h += '<p><b style="font-size:17px">' + R.name + '</b></p><p>' + R.desc + '</p><div class="tip"><b>붙일 짝.</b> ' + R.pair + '</div><div class="tip"><b>운용법.</b> ' + R.tip + '</div>'; }
+  h += '</div>';
+  // 충돌
+  var items = [];
+  if (d.tone) items.push(d.tone); d.hide.forEach(function(x){ items.push(x); }); if (d.home) items.push(d.home + ' 출신'); d.like.forEach(function(x){ items.push(x + ' 취향'); }); d.skill.forEach(function(x){ items.push(x + ' 실력'); }); d.weak.forEach(function(x){ items.push(x); });
+  h += '<div class="card"><h3>충돌 지도</h3><p class="small">겉모습과 가장 안 어울리는 조합 하나를 고르세요. 설명 없이 화면만 봐도 웃긴 조합이 좋습니다.</p>';
+  if (!d.look || !items.length) h += '<p class="small">겉모습과 속성을 적으면 조합이 나옵니다.</p>';
+  else items.forEach(function(it){ var v = d.look + ' × ' + it; h += '<div class="pick"><input type="radio" name="core" data-core="' + esc(v) + '"' + (c.core === v ? ' checked' : '') + '><span>' + esc(v) + '</span></div>'; });
+  h += '</div>';
+  // 이름, 구호, 규칙
+  var nameSug = [];
+  if (d.home) { nameSug.push(d.home + ' 대표'); nameSug.push(d.home + '의 자랑'); }
+  if (d.like[0]) nameSug.push(d.like[0] + ' 박사');
+  if (d.skill[0]) nameSug.push(d.skill[0] + ' 장인');
+  if (d.tone) nameSug.push(d.tone + ' 요정');
+  var ruleSug = [];
+  if (d.tone) ruleSug.push('모든 말은 ' + ro(d.tone) + '만 한다');
+  if (d.hide[0]) ruleSug.push(eul(d.hide[0]) + ' 숨기지 않는다. 숨기면 벌칙');
+  if (d.like[0]) ruleSug.push(d.like[0] + ' 앞에서는 캐릭터가 무너져도 된다');
+  ruleSug.push('인사 대신 구호를 쓴다');
+  ruleSug.push('못 하겠으면 캐릭터 말투로 거절한다');
+  h += '<div class="card"><h3>캐릭터 한 단어, 구호, 규칙</h3>';
+  h += '<label>캐릭터 한 단어<small>부르기 쉽게, 실제 삶에서</small></label><input type="text" data-c="charName" value="' + esc(c.charName) + '" placeholder="예: ' + esc(nameSug[0] || '한 단어 별명') + '">';
+  if (nameSug.length) h += '<div class="row" style="margin-top:5px">' + nameSug.map(function(n){ return '<button class="btn sm ghost" data-setname="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div><p class="small">후보는 틀만 잡아 준 것입니다. 짧게 다듬어 쓰세요.</p>';
+  h += '<label>구호<small>뜻보다 소리가 재미있는 짧은 말. 시청자가 따라 하기 쉬워야 합니다</small></label><input type="text" data-c="slogan" value="' + esc(c.slogan) + '" placeholder="촬영 중 우연히 나온 말에서 고르는 게 가장 좋습니다">';
+  h += '<label>행동 규칙 3~4개</label><textarea data-c="rules" style="min-height:96px" placeholder="한 줄에 하나씩">' + esc(c.rules) + '</textarea>';
+  h += '<button class="btn sm ghost" id="fillRules">규칙 후보 채우기</button>';
+  h += '<div id="ruleSug" style="display:none">' + esc(ruleSug.join('\n')) + '</div>';
+  h += '</div>';
+  // 약점 미션
+  if (d.weak.length || d.hide.length) {
+    h += '<div class="card"><h3>약점을 미션으로 바꾸기</h3>';
+    d.hide.forEach(function(x){ h += '<p>· <b>' + esc(x) + '</b>: "오늘은 ' + esc(x) + '만 하기"로 뒤집습니다. 숨기던 것을 풀어 주는 해방감이 감정선이 됩니다.</p>'; });
+    d.weak.forEach(function(x){ h += '<p>· <b>' + esc(x) + '</b>: 그대로 그 편의 제목과 미션으로 겁니다. 답은 말이 아니라 장면으로 보여 줍니다.</p>'; });
+    h += '</div>';
+  }
+  if (d.people.length) h += '<div class="card"><h3>증인 명단</h3><p>' + d.people.map(esc).join(', ') + '</p><p class="small">주인공이 스스로 자기 매력을 말하지 않게 하고, 이 사람들이 말하게 하세요. 말로만 나온 사람을 다음 편에 실제로 등장시키면 효과가 큽니다.</p></div>';
+  h += '<div class="card dark"><h3>다음 단계</h3><p>재료가 모였으면 콘텐츠 아이디어를 뽑아 보세요.</p><button class="btn pink" data-go="t2">2. 콘텐츠 아이디어로</button> <button class="btn ghost sm" id="copyAI">AI에게 물어볼 문장 복사</button></div>';
+  $('#analysis').innerHTML = h;
+}
+
+// ---------- 2. 콘텐츠 아이디어 ----------
+function ideas(){
+  var d = C(), n = state.shuffle || 0, out = [];
+  var mate = d.partner || '가장 안 어울리는 동행';
+  function add(o){ out.push(o); }
+  var hide = pick(d.hide, n), weak = pick(d.weak, n), like = pick(d.like, n), skill = pick(d.skill, n), place = pick(d.place, n) || d.home, person = pick(d.people, n);
+  if (hide) add({id:'only', kind:'웃음', name:'오늘은 그것만 하기', why:'숨기거나 고치려던 것을 하루 동안 마음껏 하게 해 줍니다. 약점이 캐릭터가 되고 해방감이 감정선이 됩니다.',
+    titles:['하루종일 ' + hide + '만 해봤습니다', '오늘은 ' + eul(hide) + ' 숨기지 않습니다'],
+    rule:eul(hide) + ' 멈추면 스티커 한 장. 스티커가 쌓이면 벌칙.', field:'평소 ' + hide + ' 때문에 못 하던 일 하나를 그 자리에서 미션으로 바꿉니다. 지나가는 사람과 가게 직원의 반응을 담습니다.', mate:mate,
+    hook:'가장 센 ' + hide + ' 한마디를 맨 앞에.', heart:'그동안 왜 숨기려고 했어요?', seed:'반응이 가장 좋았던 장소나 사람을 다음 편으로.'});
+  if (place) add({id:'origin', kind:'대형', name:'원산지로 가기', why:'말로만 하던 배경을 실물로 보여 주고, 그곳 사람들이 주인공을 대하는 태도로 인품을 증명합니다.',
+    titles:[wa(mate) + ' ' + place + '에 왔습니다', place + '에서 생긴 일'],
+    rule:'그곳에서 놀던 방식 그대로 하루를 보낸다. 동행은 "이거 진짜냐"고 계속 의심한다.', field:'통학길이나 단골 가게를 돌고, 동네 사람과 마주치는 장면을 담습니다. 들어가기 전에 "몇 명이 알아볼까"를 먼저 물어 둡니다.', mate:mate,
+    hook:'도착 장면이 아니라 가장 당황한 순간부터.', heart:'다시 태어나도 여기서 태어날 건가요?', seed:'거기서 만난 사람을 다음 편에 다시 부르기.'});
+  if (weak) add({id:'weak', kind:'진심', name:'약점 미션', why:'약점을 숨기지 않고 그 편의 제목으로 겁니다. 시청자는 완성된 사람이 아니라 해 보려는 사람을 응원합니다.',
+    titles:[d.name + '의 ' + weak + ' 탈출기', eun(weak) + ' 오늘로 끝'],
+    rule:'말로 해명하지 않는다. 답이 보이는 장소에 세운다.', field:'안 되는 구간을 1~2분 그대로 보여 준 뒤, 도와줄 사람을 투입합니다. 마지막엔 조력자를 일부러 떼어 내고 혼자 해 보게 합니다.', mate:mate,
+    hook:'가장 안 되는 장면부터.', heart:'해 보니까 어땠어요?', seed:'댓글에서 나온 다음 약점을 미션으로.'});
+  add({id:'verify', kind:'웃음', name:'주장하고 현장 검증', why:'예측을 먼저 받아 두면 맞아도 틀려도 리액션이 생깁니다.',
+    titles:['진짜 ' + (d.charName || d.name) + '인지 물어봤습니다', '몇 명이 알아볼까요'],
+    rule:'현장에 가기 전에 숫자로 예측을 말한다. 틀리면 벌칙.', field:'길에서, 가게에서, 전문가에게 직접 물어봅니다. 예측과 어긋나는 순간을 그대로 씁니다.', mate:mate,
+    hook:'예측을 말하는 장면과 결과 장면을 붙여서.', heart:'결과 보고 무슨 생각 들었어요?', seed:'검증 중에 나온 새 주장을 다음 편으로.'});
+  if (skill) add({id:'skill', kind:'실력', name:'실력 정공법', why:'웃긴 캐릭터가 뜬 다음에 진짜 실력을 보여 주면 웃음이 호감으로, 호감이 존중으로 바뀝니다.',
+    titles:[d.name + '의 ' + skill, (d.charName || d.name) + ' ' + skill + ' 메들리'],
+    rule:'패러디로 웃기려 하지 않는다. 진지하게 잘하게 둔다.', field:'설명 없이 바로 본론(첫 무대, 첫 작품)부터. 인사는 첫 꼭지 뒤로 미룹니다. 뒤에 동료를 세워 리액션을 확보합니다.', mate:'뒤에서 반응해 줄 동료',
+    hook:'인사 없이 ' + skill + ' 장면부터.', heart:'언제부터 이걸 했어요?', seed:'신청곡이나 다음 도전을 댓글로 받기.'});
+  if (skill || d.partner) add({id:'teach', kind:'웃음', name:'선생과 학생 뒤집기', why:'잘 아는 사람을 선생으로, 채널 주인을 못하는 학생으로 놓으면 구성이 저절로 생깁니다.',
+    titles:[(skill || mate + '의 특기') + ' 배워보았습니다', eul(skill || '그것') + ' 배우는 자세에 대하여'],
+    rule:'말투, 자세, 하루 일과 순서로 배운다. 학생은 진지하게 임한다.', field:'못하는 장면, 엉뚱한 질문, 선생의 포기 선언. 마지막에 시험을 봅니다.', mate:mate,
+    hook:'가장 엉망인 시도 장면부터.', heart:'가르쳐 보니 어떤 사람이에요?', seed:'선생의 다른 모드를 다음 편 예고로.'});
+  if (d.look && (skill || like)) add({id:'reverse', kind:'진심', name:'정반대 면 공개', why:'캐릭터를 세게 세운 뒤에 반대 면을 보여 줍니다. 반전된 면이 성실함이나 노력 같은 가치일 때 호감이 커집니다.',
+    titles:[(d.charName || d.name) + '의 본모습', '알고 보면 ' + (skill || like)],
+    rule:'같은 질문을 두 사람에게 연달아 던져 대비를 만든다.', field:'집, 가족, 오래 해 온 일을 보여 줍니다. 주변 사람이 기원을 설명하는 증인이 됩니다.', mate:person || mate,
+    hook:'평소 캐릭터 장면 직후에 정반대 장면을 붙여서.', heart:'어떻게 자랐는지 자랑하고 싶은 게 있어요?', seed:'증인이 말한 옛이야기를 다음 편에서 확인.'});
+  if (weak || hide) add({id:'docu', kind:'웃음', name:'흑역사 다큐', why:'하찮은 얘기를 진지한 다큐 형식으로 다루면 형식과 내용의 차이가 웃음이 됩니다. 본인이 주도해서 풀게 합니다.',
+    titles:[(weak || hide) + '의 진실', '어디서부터 잘못됐을까'],
+    rule:'말로만 하지 않는다. 그 장소에 가서 그 사람과 재연한다.', field:'당시 장소 방문, 관계자 인터뷰, 재연. 중간에 진짜 속마음 한 번.', mate:person || mate,
+    hook:'"돌이킬 수 없었어요" 같은 가장 심각한 한마디부터.', heart:'그때 제일 힘들었던 건 뭐였어요?', seed:'다큐에서 새로 나온 떡밥.'});
+  if (person) add({id:'talk', kind:'진심', name:'사연 있는 사람과 대화', why:'유명한 사람보다 주인공과 실제 사연이 있는 사람이 낫습니다. 섭외 이유가 첫 장면이 됩니다.',
+    titles:[wa(person) + ' 밥 한 끼', '처음 하는 얘기'],
+    rule:'대본 없이. PD는 판만 깔고 빠진다.', field:'어색한 침묵과 인사 실수를 자르지 않습니다. 서로의 예전 모습을 묻습니다.', mate:person,
+    hook:'만나기 직전의 긴장한 얼굴.', heart:'서로에게 하고 싶었던 말 있어요?', seed:'대화 중 나온 약속.'});
+  if (person) add({id:'letter', kind:'진심', name:'깜짝 메시지', why:'게임처럼 시작해서 본인만 모르는 가까운 사람의 메시지로 끝냅니다. 초반에 하나 만들어 두면 나중에 온 팬이 찾아보는 영상이 됩니다.',
+    titles:['눈물 참기 대결', eun(d.name) + ' 몰랐던 영상'],
+    rule:'단계가 올라갈수록 남의 얘기에서 본인 얘기로 좁힌다.', field:'가벼운 단계로 웃기다가 마지막 단계에서 ' + person + '의 메시지를 틉니다.', mate:'주인공의 과거를 아는 사람',
+    hook:'대결 규칙 설명 없이 첫 단계부터.', heart:'보고 나서 하고 싶은 말은?', seed:'메시지에 나온 장소나 사람.'});
+  if (like) add({id:'fan', kind:'대형', name:'흘린 한마디를 미션으로', why:'평소 좋아한다고 말하던 것을 한 편의 미션으로 키웁니다. 본편 전에 진짜 좋아한다는 증거를 먼저 보여 둡니다.',
+    titles:[eul(like) + ' 좋아하세요?', like + ' 성지순례'],
+    rule:'조력자는 질문만 한다. 주인공이 설명하게 둔다.', field:'관련 장소를 돌고, 마지막에 깜짝 보상. 직전에 "만약 된다면?"을 물어 기대를 낮춰 둡니다.', mate:mate,
+    hook:'좋아한다는 증거(배경화면, 소장품)부터.', heart:'누군가를, 무언가를 그렇게 좋아하는 건 어떤 기분이에요?', seed:'보상 뒤의 후일담.'});
+  if (d.dream) add({id:'future', kind:'웃음', name:'10년 뒤 페이크 다큐', why:'잘됐을 때 나올 비판(변했다, 거만해졌다)을 먼저 과장해서 연기합니다. 자기 풍자가 방패가 됩니다.',
+    titles:[d.name + ' 근황', '10년 뒤'],
+    rule:'상황극 중 설정이 깨지는 순간을 자르지 않는다. 마지막엔 설정을 푼다.', field:'꿈을 이룬 뒤의 하루를 따라갑니다. 지금의 지인들이 "변했다"고 증언합니다.', mate:mate,
+    hook:'가장 거만한 한마디부터.', heart:'진짜 10년 뒤엔 어떤 사람이고 싶어요?', seed:'상황극에서 나온 약속을 실제 공약으로.'});
+  add({id:'promise', kind:'실험', name:'첫 영상: 약속 걸기', why:'숫자로 잴 수 있는 약속을 걸어 두면 달성할 때마다 첫 영상으로 사람이 돌아옵니다.',
+    titles:[wa(person || '가까운 사람') + ' ' + (like || '밥 한 끼'), '잘 부탁드립니다'],
+    rule:'조회수 약속 하나, 오래 걸리는 큰 약속 하나를 건다.', field:'주인공이 진행하되 질문은 상대의 실패담을 향하게 합니다. 서로의 무명 시절과 꿈 얘기.', mate:person || mate,
+    hook:'인트로 없이 두 사람의 관계가 보이는 장면부터.', heart:'이 채널이 어떻게 됐으면 좋겠어요?', seed:'약속 두 개.'});
+  add({id:'comments', kind:'소통', name:'댓글 읽기와 별명 공식화', why:'반응이 온 영상 직후에 찍습니다. 시청자가 지은 별명을 공식 설정으로 받으면 "내가 만든 캐릭터"라는 마음이 생깁니다.',
+    titles:['갑자기 잘돼서 찍는 댓글 읽기', '그 댓글 봤습니다'],
+    rule:'불편한 댓글도 피하지 않고 안건으로 올린다. 1분짜리 꼭지로 쪼갠다.', field:'별명 채택, 지적에 대한 해명, 제작 뒷얘기. PD가 실수와 한계를 먼저 말합니다.', mate:mate,
+    hook:'가장 아픈 댓글부터.', heart:'댓글 중에 제일 기억에 남는 건?', seed:'해명하다 나온 얘기를 다음 편 주제로.'});
+  add({id:'absent', kind:'실험', name:'주인공 없는 편', why:'주인공이 못 나오는 사정이 생기면 숨기지 말고 컨셉으로 씁니다. 빈자리가 주인공의 가치를 증명합니다.',
+    titles:[d.name + ' 없는 날', '오늘은 우리끼리'],
+    rule:'남은 사람들이 주인공의 히트 장면을 힌트만 듣고 재현한다.', field:'원본 장면을 먼저 보여 주고 재현 실패를 붙입니다. 왜 그 장면이 웃겼는지가 드러납니다.', mate:'조연들',
+    hook:'원본 명장면 5초.', heart:'없으니까 어때요?', seed:'주인공의 반응 영상.'});
+  add({id:'bcut', kind:'소통', name:'미방분 역순 편집', why:'쉬는 주에 씁니다. 잘린 장면을 최근 것부터 첫 촬영까지 거꾸로 붙이면 순서만으로 성장기가 됩니다.',
+    titles:['미방분', '못 보여 드린 것들'],
+    rule:'자막으로 설명하지 않는다. 마지막 컷은 가장 처음, 가장 간절했던 순간.', field:'NG, 잘린 꼭지, 실패한 시도. 영상이 다섯 편 이상 쌓인 뒤에 만듭니다.', mate:'없음',
+    hook:'가장 최근의 NG부터.', heart:'(첫 촬영 때의 긴장한 얼굴로 대신)', seed:'복귀 일정.'});
+  return out;
+}
+function lineup(all){
+  var by = {}; all.forEach(function(i){ by[i.id] = i; });
+  var order = [['promise'],['only','weak','verify'],['origin','fan','teach'],['skill','reverse','letter','talk'],['comments']];
+  var label = ['1편 실험과 약속','2편 웃음','3편 큰 촬영','4편 진심 또는 실력','5편 소통'];
+  var res = [];
+  order.forEach(function(opts, i){ for (var k = 0; k < opts.length; k++) { if (by[opts[k]]) { res.push({label:label[i], idea:by[opts[k]]}); break; } } });
+  return res;
+}
+function ideaCard(i, extra){
+  var h = '<div class="card idea"><span class="tag ' + i.kind + '">' + i.kind + '</span>' + (extra ? '<span class="small">' + esc(extra) + '</span>' : '') + '<h3>' + esc(i.name) + '</h3><p class="small">' + esc(i.why) + '</p><dl>';
+  h += '<dt>제목 후보</dt><dd>' + i.titles.map(function(t){ return '"' + esc(t) + '"'; }).join(', ') + '</dd>';
+  h += '<dt>규칙</dt><dd>' + esc(i.rule) + '</dd><dt>현장</dt><dd>' + esc(i.field) + '</dd><dt>붙일 사람</dt><dd>' + esc(i.mate) + '</dd><dt>진심 질문</dt><dd>' + esc(i.heart) + '</dd><dt>다음 편</dt><dd>' + esc(i.seed) + '</dd></dl>';
+  h += '<button class="btn sm pink" data-plan="' + i.id + '">이걸로 기획안 만들기</button></div>';
+  return h;
+}
+function renderT2(){
+  var d = C(), all = ideas(), h = '';
+  h += '<h2>2. 콘텐츠 아이디어 생성기</h2><p class="lead"><b>' + esc(d.name) + '</b>의 정보로 채운 아이디어입니다. 캐릭터 분석에 적은 내용이 많을수록 더 많이 나옵니다. 문장은 틀에 정보를 끼워 넣은 것이라 어색한 부분은 다듬어 쓰세요.</p>';
+  h += '<div class="row noprint"><button class="btn" id="shuffle">다른 재료로 다시 뽑기</button><span class="small">속성을 여러 개 적었으면 다음 것을 사용합니다.</span></div>';
+  var lu = lineup(all);
+  h += '<div class="card dark"><h3>추천 첫 다섯 편</h3><p class="small" style="color:#e8e2d8">웃음, 큰 촬영, 진심, 소통을 번갈아 놓았습니다. 조회수가 낮게 나오는 진심 편이 응원의 근거를 쌓고, 그 위에서 웃음 편이 터집니다.</p>' + lu.map(function(x){ return '<p><b style="color:#ffc93c">' + x.label + '</b> ' + esc(x.idea.name) + ' <span class="small" style="color:#c9c2b6">"' + esc(x.idea.titles[0]) + '"</span> <button class="btn sm ghost" data-plan="' + x.idea.id + '">기획안</button></p>'; }).join('') + '</div>';
+  h += '<h3 style="margin-top:16px">전체 아이디어 ' + all.length + '개</h3><div class="grid">' + all.map(function(i){ return ideaCard(i); }).join('') + '</div>';
+  $('#t2').innerHTML = h;
+}
+
+// ---------- 3. 기획안 ----------
+function planFromIdea(id){
+  var i = ideas().filter(function(x){ return x.id === id; })[0]; if (!i) return;
+  var c = cur(), d = C(), p = blankPlan(c.id);
+  p.title = i.titles[0]; p.intent = i.why; p.cast = d.name + (i.mate && i.mate !== '없음' ? ', ' + i.mate : '') + (d.people[0] ? ' / 증인: ' + d.people[0] : '');
+  p.place = pick(d.place, state.shuffle) || d.home || '';
+  p.hook = i.hook; p.rule = i.rule + (c.rules ? '\n캐릭터 규칙: ' + c.rules.split('\n').join(' / ') : ''); p.field = i.field;
+  p.laugh = '현장에서 가장 웃겼던 장면을 두 번 더 불러오기' + (d.slogan ? ' (구호: ' + d.slogan + ')' : '');
+  p.heart = i.heart; p.seed = i.seed; p.kind = i.kind; p.format = i.name;
+  state.plans.unshift(p); state.curPlan = p.id; save(); go('t3'); toast('기획안 초안을 만들었습니다');
+}
+function planIssues(p){
+  var w = [], d = C();
+  if (!p.title.trim()) w.push('제목이 없습니다.');
+  else { if (p.title.length > 28) w.push('제목이 깁니다. 25자 안팎으로 줄여 보세요.'); if (d.name !== '주인공' && p.title.indexOf(d.name) >= 0) w.push('제목에 이름이 들어 있습니다. 이름을 모르는 사람도 누르게 하려면 "상황"만 적는 편이 유리합니다.'); }
+  if (!p.intent.trim()) w.push('기획의도가 비어 있습니다. 시청자가 무엇을 느끼게 할지 한 줄로 적어 보세요.');
+  if (!p.hook.trim()) w.push('훅이 비어 있습니다.'); else if (/안녕하세요|인사/.test(p.hook) && !/없이|대신/.test(p.hook)) w.push('훅이 인사로 시작합니다. 가장 센 장면으로 바꿔 보세요.');
+  if (!p.rule.trim()) w.push('규칙이나 시간제한이 없습니다. 대본 대신 규칙이 재미를 만듭니다.');
+  if (!p.field.trim()) w.push('현장 전개가 비어 있습니다.');
+  if (!p.heart.trim()) w.push('진심 질문이 없습니다. 마지막 1분을 끌어낼 질문 하나를 정하세요.');
+  if (!p.seed.trim()) w.push('다음 편 떡밥이 없습니다.');
+  if (!/증인|엄마|아빠|부모|은사|선생|친구|일반인|직원|사장|동네/.test(p.cast + p.field)) w.push('주인공을 증언해 줄 사람이 보이지 않습니다. 가족, 은사, 친구, 현장 일반인 중 한 명을 넣어 보세요.');
+  if (p.pplOn) { if (!p.pplItem.trim()) w.push('광고 제품이 비어 있습니다.'); if (!p.pplNeed.trim()) w.push('이 편에서 제품이 필요한 이유가 비어 있습니다. 제품을 이야기의 전제에 맞추세요.'); if (!p.ppl.trim()) w.push('PPL 장면이 비어 있습니다. 중반 이후, 캐릭터 말투로.'); }
+  return w;
+}
+function planText(p){
+  var d = C(), t = [];
+  t.push('[기획안] ' + (p.title || '(제목 없음)'));
+  t.push('작성일: ' + p.made + (p.format ? '   포맷: ' + p.format : ''));
+  t.push('');
+  t.push('■ 기획의도'); t.push(p.intent || '-'); t.push('');
+  t.push('■ 출연: ' + (p.cast || '-')); t.push('■ 장소: ' + (p.place || '-')); t.push('■ 목표 길이: ' + (p.len || '-'));
+  var c = state.chars.filter(function(x){ return x.id === p.charId; })[0];
+  if (c && (c.charName || c.slogan)) t.push('■ 캐릭터: ' + (c.charName || '-') + (c.slogan ? '   구호: ' + c.slogan : ''));
+  t.push(''); t.push('■ 구성');
+  SLOTS.forEach(function(s){ if (s.k === 'ppl' && !p.pplOn) return; t.push(s.name); t.push('  ' + (p[s.k] || '-').split('\n').join('\n  ')); });
+  if (p.pplOn) { t.push(''); t.push('■ 광고'); t.push('제품: ' + (p.pplItem || '-')); t.push('이 편에서 필요한 이유: ' + (p.pplNeed || '-')); t.push('표시: 유료 광고 표시 필수, 출연자가 먼저 밝히기'); }
+  if (p.note.trim()) { t.push(''); t.push('■ 준비물과 메모'); t.push(p.note); }
+  return t.join('\n');
+}
+function renderT3(){
+  var p = curPlan(), h = '<h2>3. 기획안 생성기</h2><p class="lead">한 편은 일곱 칸으로 짭니다. 아이디어에서 넘어오면 초안이 채워져 있으니 내 상황에 맞게 고치세요.</p>';
+  h += '<div class="row noprint"><select class="f" id="planSel" style="max-width:340px"><option value="">저장된 기획안 ' + state.plans.length + '개</option>' + state.plans.map(function(x){ return '<option value="' + x.id + '"' + (p && p.id === x.id ? ' selected' : '') + '>' + esc(x.made + ' ' + (x.title || '(제목 없음)')) + '</option>'; }).join('') + '</select><button class="btn" id="newPlan">빈 기획안</button>' + (p ? '<button class="btn ghost" id="delPlan">이 기획안 삭제</button>' : '') + '</div>';
+  if (!p) { h += '<div class="empty">아직 기획안이 없습니다. "2. 콘텐츠 아이디어"에서 하나를 골라 만들거나, 빈 기획안으로 시작하세요.</div>'; $('#t3').innerHTML = h; return; }
+  h += '<div class="grid" style="margin-top:10px"><div id="planForm"><div class="card"><h3>기본 정보</h3>';
+  h += '<label>제목<small>이름 대신 상황을. 보고체, 짧은 평서형, 대사 한 줄</small></label><input type="text" data-p="title" value="' + esc(p.title) + '">';
+  h += '<label>기획의도<small>시청자가 무엇을 느끼게 할까</small></label><textarea data-p="intent">' + esc(p.intent) + '</textarea>';
+  h += '<label>출연<small>주인공, 짝, 증인</small></label><input type="text" data-p="cast" value="' + esc(p.cast) + '">';
+  h += '<label>장소</label><input type="text" data-p="place" value="' + esc(p.place) + '">';
+  h += '<label>목표 길이</label><input type="text" data-p="len" value="' + esc(p.len) + '"></div>';
+  h += '<div class="card"><h3>구성 일곱 칸</h3>';
+  SLOTS.forEach(function(s){
+    if (s.k === 'ppl') { h += '<div class="slot" style="border-color:' + s.color + '"><label style="margin-top:0"><input type="checkbox" data-pplon' + (p.pplOn ? ' checked' : '') + '> ' + s.name + '</label>'; if (p.pplOn) { h += '<p class="small">' + s.help + '</p><label>제품</label><input type="text" data-p="pplItem" value="' + esc(p.pplItem) + '"><label>이 편에서 제품이 필요한 이유<small>제품을 이야기의 전제에 맞추기</small></label><input type="text" data-p="pplNeed" value="' + esc(p.pplNeed) + '" placeholder="예: 못 자는 사람을 재우는 편이라 베개가 필요"><label>장면<small>캐릭터 말투로, 중반 이후</small></label><textarea data-p="ppl">' + esc(p.ppl) + '</textarea>'; } h += '</div>'; return; }
+    h += '<div class="slot" style="border-color:' + s.color + '"><label style="margin-top:0">' + s.name + '<small>' + s.help + '</small></label><textarea data-p="' + s.k + '">' + esc(p[s.k]) + '</textarea></div>';
+  });
+  h += '<label>준비물과 메모</label><textarea data-p="note">' + esc(p.note) + '</textarea></div></div>';
+  h += '<div><div class="card noprint"><h3>자동 점검</h3><div id="issues"></div></div><div class="card"><h3 class="noprint">완성본</h3><pre class="out" id="planOut"></pre><div class="noprint"><button class="btn pink" id="copyPlan">복사</button><button class="btn" id="txtPlan">txt로 저장</button><button class="btn ghost" id="printPlan">인쇄 또는 PDF 저장</button><button class="btn teal" data-go="t4">체크리스트로</button></div></div></div></div>';
+  $('#t3').innerHTML = h; refreshPlan();
+}
+function refreshPlan(){
+  var p = curPlan(); if (!p) return;
+  var w = planIssues(p);
+  $('#issues').innerHTML = w.length ? w.map(function(x){ return '<div class="warn">' + esc(x) + '</div>'; }).join('') : '<div class="ok">빠진 칸이 없습니다. 촬영 준비로 넘어가도 됩니다.</div>';
+  $('#planOut').textContent = planText(p);
+}
+
+// ---------- 4. 체크리스트 ----------
+function renderT4(){
+  var p = curPlan(), h = '<h2>4. 체크리스트</h2>';
+  if (!p) { h += '<div class="empty">기획안을 먼저 하나 만들면 그 기획안에 체크 내용이 저장됩니다.</div>'; $('#t4').innerHTML = h; return; }
+  var total = 0, done = 0;
+  CHECKS.forEach(function(g, gi){ if (g.ppl && !p.pplOn) return; g.items.forEach(function(it, ii){ total++; if (p.checks[gi + '_' + ii]) done++; }); });
+  var pct = total ? Math.round(done / total * 100) : 0;
+  h += '<p class="lead">기획안: <b>' + esc(p.title || '(제목 없음)') + '</b>. 단계별로 확인하세요. 체크는 자동 저장됩니다.</p>';
+  h += '<div class="card"><h3>진행률 ' + done + ' / ' + total + ' (' + pct + '%)</h3><div class="meter"><i style="width:' + pct + '%"></i></div><button class="btn sm ghost" id="resetChk">체크 모두 지우기</button></div><div class="grid">';
+  CHECKS.forEach(function(g, gi){
+    if (g.ppl && !p.pplOn) return;
+    var gd = g.items.filter(function(it, ii){ return p.checks[gi + '_' + ii]; }).length;
+    h += '<div class="card"><h3>' + g.g + ' <span class="small">' + gd + ' / ' + g.items.length + '</span></h3>';
+    g.items.forEach(function(it, ii){ var k = gi + '_' + ii, on = !!p.checks[k]; h += '<label class="chk' + (on ? ' done' : '') + '" style="font-weight:400;margin:0"><input type="checkbox" data-chk="' + k + '"' + (on ? ' checked' : '') + '><span>' + esc(it[0]) + (it[1] ? '<small>' + esc(it[1]) + '</small>' : '') + '</span></label>'; });
+    h += '</div>';
+  });
+  h += '</div>';
+  if (!p.pplOn) h += '<p class="small">광고 체크리스트는 기획안에서 PPL 칸을 켜면 나타납니다.</p>';
+  $('#t4').innerHTML = h;
+}
+
+// ---------- 5. 원칙 ----------
+function renderT5(){
+  var P = [
+   ['캐릭터는 만들지 않고 키운다','실제 속성 × 증폭(행동 규칙 3~4개) × 한 단어 이름 + 구호 하나.'],
+   ['주인공은 받아 주는 사람일 수 있다','튀는 짝이 웃음을 만들고, 주인공은 질문하고 받아칩니다. 혼자 세우지 마세요.'],
+   ['약점은 숨기지 않고 미션으로 건다','답은 말이 아니라 장면으로.'],
+   ['칭찬은 남이 한다','가족, 은사, 친구, 현장의 일반인이 증인이 됩니다.'],
+   ['웃음 20분 뒤 진심 1분','주인공이 직접 한 문장. 길게 끌지 않습니다.'],
+   ['영상이 영상을 낳는다','지나가던 한마디, 댓글, 약속이 다음 편 재료입니다.'],
+   ['싸게 여러 개 시험하고 터진 것만 키운다','처음부터 정답을 찾으려 하지 않습니다.'],
+   ['제약은 컨셉으로 뒤집는다','문제가 생기면 그게 이번 편의 설정입니다.'],
+   ['광고는 먼저 밝히고 이야기에 맞춘다','제품이 그 편의 소품이나 결말이 되게. 중반 이후, 캐릭터 말투로.'],
+   ['솔직함이 가장 큰 무기','망한 것, 연출인 것, 광고인 것을 숨기지 않습니다.']
+  ];
+  var h = '<h2>원칙 요약</h2><p class="lead">안원잘부 채널 38편 분석에서 뽑은 원칙입니다. 이 프로그램의 질문과 틀은 모두 여기서 나왔습니다.</p><div class="grid">';
+  P.forEach(function(x, i){ h += '<div class="card"><h3>' + (i + 1) + '. ' + x[0] + '</h3><p>' + x[1] + '</p></div>'; });
+  h += '</div><div class="card"><h3>사용 순서</h3><p>1. 캐릭터 분석에 아는 만큼 적는다 → 2. 아이디어에서 하나를 고른다 → 3. 기획안 일곱 칸을 내 상황에 맞게 고친다 → 4. 체크리스트를 보며 촬영하고 편집한다.</p><p class="small">입력한 내용은 이 브라우저에만 저장됩니다. 다른 PC로 옮기려면 위쪽의 "백업 저장"으로 파일을 만들고, 옮긴 곳에서 "백업 불러오기"를 누르세요. 아이디어 문장은 틀에 정보를 끼워 넣어 만든 것이고 AI가 쓰는 것이 아닙니다.</p></div>';
+  $('#t5').innerHTML = h;
+}
+
+// ---------- 공통 ----------
+var RENDER = {t1:renderT1, t2:renderT2, t3:renderT3, t4:renderT4, t5:renderT5};
+function go(t){ $all('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.t === t); }); $all('main section').forEach(function(s){ s.classList.toggle('on', s.id === t); }); RENDER[t](); window.scrollTo(0, 0); }
+function renderHeader(){ $('#charSel').innerHTML = state.chars.map(function(c, i){ return '<option value="' + c.id + '"' + (c.id === state.cur ? ' selected' : '') + '>' + esc(c.f.name.trim() || '캐릭터 ' + (i + 1)) + '</option>'; }).join(''); }
+function activeTab(){ return $('#nav button.on').dataset.t; }
+function copyText(t, title){ var done = function(){ toast('복사했습니다'); }; var fail = function(){ if (fallbackCopy(t)) done(); else showText(title || '복사할 내용', t); }; try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fail); else fail(); } catch (e) { fail(); } }
+function fallbackCopy(t){ var ok = false, a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok; }
+function download(name, text, type){ try { var b = new Blob([text], {type:type || 'text/plain;charset=utf-8'}); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {} if (LIMITED) showText(name + ' (파일 저장이 안 되면 아래를 복사)', text); }
+function aiPrompt(){
+  var c = cur(), d = C(), r = roleOf(c), L = [];
+  L.push('아래 인물을 주인공으로 유튜브 예능형 콘텐츠를 기획하려고 합니다.');
+  L.push('원칙: 캐릭터는 실제 속성을 키워서 만든다. 약점은 숨기지 않고 미션으로 쓴다. 주인공 칭찬은 주변 사람이 한다. 웃음 뒤에 진심 1분을 넣는다. 매 편 끝에 다음 편 떡밥을 심는다.');
+  L.push(''); L.push('[인물 정보]');
+  FIELDS.forEach(function(x){ if (c.f[x.k].trim()) L.push('- ' + x.label + ': ' + c.f[x.k].trim()); });
+  if (r) L.push('- 역할 유형: ' + ROLES[r].name);
+  if (c.core) L.push('- 핵심 충돌: ' + c.core);
+  if (c.charName) L.push('- 캐릭터 한 단어: ' + c.charName);
+  if (c.slogan) L.push('- 구호: ' + c.slogan);
+  if (c.rules) L.push('- 행동 규칙: ' + c.rules.split('\n').join(' / '));
+  L.push(''); L.push('[요청]'); L.push('1. 이 인물의 캐릭터를 한 단어로 3개 제안하고 이유를 한 줄씩.'); L.push('2. 첫 다섯 편의 기획안을 제목, 설정 한 줄, 규칙, 현장 장면 3개, 진심 질문, 다음 편 떡밥으로 정리.'); L.push('3. 각 편에서 조심할 점 한 가지.');
+  return L.join('\n');
+}
+document.addEventListener('input', function(e){
+  var t = e.target, c = cur(), p = curPlan();
+  if (t.dataset.f) { c.f[t.dataset.f] = t.value; save(); if (t.dataset.f === 'name') renderHeader(); clearTimeout(renderAnalysis._t); renderAnalysis._t = setTimeout(function(){ var a = document.activeElement; if (!a || !a.dataset || !a.dataset.c) renderAnalysis(); }, 500); }
+  else if (t.dataset.c) { c[t.dataset.c] = t.value; save(); }
+  else if (t.dataset.p && p) { p[t.dataset.p] = t.value; save(); refreshPlan(); }
+});
+document.addEventListener('change', function(e){
+  var t = e.target, c = cur(), p = curPlan();
+  if (t.dataset.q) { c.quiz[t.dataset.q] = +t.value; save(); renderAnalysis(); }
+  else if (t.dataset.core) { c.core = t.dataset.core; save(); }
+  else if (t.hasAttribute('data-pplon') && p) { p.pplOn = t.checked; save(); renderT3(); }
+  else if (t.dataset.chk && p) { p.checks[t.dataset.chk] = t.checked; save(); renderT4(); }
+  else if (t.id === 'charSel') { state.cur = t.value; save(); RENDER[activeTab()](); }
+  else if (t.id === 'planSel') { if (t.value) { state.curPlan = t.value; var pl = curPlan(); if (pl && pl.charId && state.chars.some(function(x){ return x.id === pl.charId; })) { state.cur = pl.charId; renderHeader(); } save(); renderT3(); } }
+  else if (t.id === 'importFile' && t.files[0]) { var fr = new FileReader(); fr.onload = function(){ try { var s = JSON.parse(fr.result); if (!s.chars || !s.chars.length) throw 0; state = s; if (!state.plans) state.plans = []; save(); renderHeader(); go('t1'); toast('불러왔습니다'); } catch (err) { toast('백업 파일을 읽지 못했습니다'); } t.value = ''; }; fr.readAsText(t.files[0]); }
+});
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button'); if (!t) return; var c = cur(), p = curPlan();
+  if (t.dataset.t) go(t.dataset.t);
+  else if (t.dataset.go) go(t.dataset.go);
+  else if (t.dataset.setname) { c.charName = t.dataset.setname; save(); renderAnalysis(); }
+  else if (t.id === 'fillRules') { var s = $('#ruleSug').textContent; c.rules = c.rules.trim() ? c.rules.trim() + '\n' + s : s; save(); renderAnalysis(); }
+  else if (t.id === 'copyAI') copyText(aiPrompt());
+  else if (t.id === 'shuffle') { state.shuffle = (state.shuffle || 0) + 1; save(); renderT2(); toast('다른 재료로 뽑았습니다'); }
+  else if (t.dataset.plan) planFromIdea(t.dataset.plan);
+  else if (t.id === 'newPlan') { var np = blankPlan(c.id); state.plans.unshift(np); state.curPlan = np.id; save(); renderT3(); }
+  else if (t.id === 'delPlan' && p) { twoStep(t, function(){ state.plans = state.plans.filter(function(x){ return x.id !== p.id; }); state.curPlan = state.plans[0] ? state.plans[0].id : null; save(); renderT3(); toast('삭제했습니다'); }); }
+  else if (t.id === 'modalClose') $('#modal').style.display = 'none';
+  else if (t.id === 'modalCopy') { var mt = $('#modalText'); mt.focus(); mt.select(); if (fallbackCopy(mt.value)) toast('복사했습니다'); else toast('글을 직접 선택해서 복사해 주세요'); }
+  else if (t.id === 'copyPlan' && p) copyText(planText(p), '기획안');
+  else if (t.id === 'txtPlan' && p) download('기획안_' + (p.title || '제목없음').replace(/[\\/:*?"<>|]/g, '') + '.txt', planText(p));
+  else if (t.id === 'printPlan') { if (LIMITED && p) showText('이 창에서는 인쇄가 막혀 있을 수 있습니다. 아래를 복사해 쓰세요', planText(p)); try { window.print(); } catch (e) {} }
+  else if (t.id === 'resetChk' && p) { twoStep(t, function(){ p.checks = {}; save(); renderT4(); }); }
+  else if (t.id === 'newChar') { var nc = blankChar(); state.chars.push(nc); state.cur = nc.id; save(); renderHeader(); go('t1'); }
+  else if (t.id === 'delChar') { if (state.chars.length < 2) { toast('캐릭터가 하나뿐이라 삭제할 수 없습니다'); return; } twoStep(t, function(){ state.chars = state.chars.filter(function(x){ return x.id !== c.id; }); state.cur = state.chars[0].id; save(); renderHeader(); go('t1'); toast('삭제했습니다'); }); }
+  else if (t.id === 'exportBtn') download('기획스튜디오_백업_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(state, null, 1), 'application/json');
+  else if (t.id === 'importBtn') $('#importFile').click();
+});
+init(); renderHeader(); renderT1();
+$('#boot').style.display = 'none';
+LIMITED = !storageOK();
+if (LIMITED) $('#envNote').innerHTML = '<div class="warn"><b>지금은 미리보기 창이라 자동 저장이 꺼져 있습니다.</b> 분석, 아이디어, 기획안, 체크리스트는 그대로 쓸 수 있지만 창을 닫으면 내용이 사라지고, 인쇄와 파일 저장이 막힐 수 있습니다. 내용을 남기려면 파일 탐색기에서 이 파일을 더블클릭해 브라우저 탭으로 열어 주세요. 그 전에 작업한 내용은 "백업 저장"이나 "복사"로 옮길 수 있습니다.</div>';
+</script>
+</body>
+</html>
